@@ -39,17 +39,17 @@ Reads a CSV file and transforms all columns starting with `BLI`.
 - **`use_log10`**: If `TRUE`, casts `BLI` columns to numeric, applies a base-10 logarithm (`log10`), and computes `mean_log10` and `sem_log10` across `BLI` columns for each row (default: `TRUE`).
 - **`use_ln`**: If `TRUE`, casts `BLI` columns to numeric, applies a natural logarithm (`log`), and computes `mean_ln` and `sem_ln` across `BLI` columns for each row (default: `FALSE`).[cite: 2]
 
-> **Note:** `use_log10` and `use_ln` cannot both be `TRUE` at the same time[cite: 2].
+> **Note:** `use_log10` and `use_ln` cannot both be `TRUE` at the same time.
 
 ### `save_df(df, file_name)`
-Writes a data frame to a CSV file[cite: 2].
+Writes a data frame to a CSV file.
 
 - **`df`**: The R data frame to save (throws an error if the input is not a data frame).
-- **`file_name`**: Output file path or name (automatically appends `.csv` if omitted).[cite: 2]
+- **`file_name`**: Output file path or name (automatically appends `.csv` if omitted).
 
 ## Examples
 
-For a step-by-step walkthrough, check out the Jupyter notebook in [`examples/data_processing_example.ipynb`](examples/data_processing_example.ipynb)[cite: 1].
+For a step-by-step walkthrough, check out the Jupyter notebook in [`examples/data_processing_example.ipynb`](examples/data_processing_example.ipynb).
 
 ## License
 
