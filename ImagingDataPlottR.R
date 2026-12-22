@@ -2,7 +2,8 @@ library(ggplot2)
 library(readr)
 library(dplyr)
 
-df <- read_csv('data/simulated_data.csv')
+df_simulated <- read_csv('data/simulated_data.csv')
+df_processed <- read_csv('data/df_processed.csv')
 #df |> slice_head(n=5)
 
 get_individual_plot <- function(df_name, selected_cols) {
@@ -56,4 +57,48 @@ get_individual_plot <- function(df_name, selected_cols) {
     return (individual_graph)
 }
 
-print(get_individual_plot(df_name=df, selected_col=c('time(min)', 'BLI_M01', 'BLI_M02', 'BLI_M03')))
+get_avg_err_plot <- function(df_name, selected_col) {
+    if (!is.character(selected_col) || length(selected_col) == 0) {
+        stop('Must select columns to plot.')
+    }
+    required_cols <- c('time(min)', 'mean_log10', 'sem_log10')
+    if (!all(required_cols %in% selected_col) || length(selected_col) != 3) {
+        stop('Must select "time(min)", "mean_log10", and "sem_log10" only.', call.=FALSE)
+    }
+
+    time_col <- NULL
+    mean_col <- NULL
+    sem_col <- NULL
+    for (col in selected_col) {
+        if (col == 'time(min)') {
+            time_col <- col
+        } else if (startsWith(col, prefix='mean')) {
+            mean_col <- col
+        } else if (startsWith(col, prefix='sem')) {
+            sem_col <- col
+        } else{
+            stop('Unknown Error.', call.=FALSE)
+        }
+    }
+
+    df_err <- df_name |>
+        mutate(
+            .ymin=.data[[mean_col]] - .data[[sem_col]],
+            .ymax=.data[[mean_col]] + .data[[sem_col]]
+        )
+
+    avg_plot <- df_err |>
+        ggplot() +
+        aes(x=.data[[time_col]], y=.data[[mean_col]]) +
+        geom_line() +
+        geom_point() +
+        geom_errorbar(
+            aes(ymin=.data[['.ymin']],
+                ymax=.data[['.ymax']]),
+                width=0.2
+                )
+    return (avg_plot)
+}
+
+#print(get_individual_plot(df_name=df_simulated, selected_col=c('time(min)', 'BLI_M01', 'BLI_M02', 'BLI_M03')))
+print(get_avg_err_plot(df_name=df_processed, selected_col=c('time(min)', 'mean_log10', 'sem_log10')))
